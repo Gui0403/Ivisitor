@@ -1,0 +1,74 @@
+@model List<IVisitor.Models.VisitorModel>
+@{
+    ViewData["Title"] = "Listagem de Visitante";
+}
+
+<div class="text-center">
+    <h1>@ViewData["Title"]</h1>
+</div>
+
+<div class="mb-3">
+    <a asp-controller="Visitante" asp-action="Create" class="btn btn-success">Adicionar Novo Contato</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        <button type="button" class="btn btn-danger btn-sm close-alert" aria-label="Close">X</button>
+        @TempData["SuccessMessage"]
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger" role="alert">
+        <button type="button" class="btn btn-danger btn-sm close-alert" aria-label="Close">X</button>
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<br />
+
+<table class="table" id="VisitorTable">
+    <thead>
+        <tr>
+            <th scope="col">Id Nº</th>
+            <th scope="col">VisitEntry</th>
+            <th scope="col">posto</th>
+            <th scope="col">Nome</th>
+            <th scope="col">om</th>
+            <th scope="col">IDT</th>
+            <th scope="col">Visitado</th>
+            <th scope="col">VisitExit</th>
+            <th scope="col">Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (VisitorModel visitante in Model)
+            {
+                <tr>
+                    <th scope="row">@visitante.Id</th>
+                    <td>@visitante.VisitEntry</td>
+                    <td>@visitante.posto</td>
+                    <td>@visitante.Nome</td>
+                    <td>@visitante.om</td>
+                    <td>@visitante.Idt</td>
+                    <td>@visitante.visitado</td>
+                    <td>@visitante.VisitExit</td>
+                    <td>
+                        <a asp-controller="Visitante" asp-action="Edit" asp-route-id="@visitante.Id"
+                           class="btn btn-primary btn-sm">Editar</a>
+                        <a asp-controller="Visitante" asp-action="DeleteConfirmacao" asp-route-id="@visitante.Id"
+                           class="btn btn-danger btn-sm">Excluir</a>
+                        <form asp-controller="Visitante" asp-action="ConfirmarSaida" method="post" style="display: inline;">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@visitante.Id" />
+                            <button type="submit" class="btn btn-info btn-sm">Confirmar Saida</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

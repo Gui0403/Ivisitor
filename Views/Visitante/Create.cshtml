@@ -1,0 +1,38 @@
+@model VisitorModel
+@{
+    ViewData["Title"] = "Adicionar Contato";
+}
+
+<div class="text-center">
+    <h1>@ViewData["Title"]</h1>
+</div>
+
+<form asp-controller="Visitante" asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="posto">Posto</label>
+        <input type="text" asp-for="posto" class="form-control">
+        @Html.ValidationMessageFor(x => x.Nome)
+    </div>
+    <div class="form-group">
+        <label asp-for="Nome">Nome</label>
+        <input type="text" asp-for="Nome" class="form-control">
+        @Html.ValidationMessageFor(x => x.Nome)
+    </div>
+    <div class="form-group">
+        <label asp-for="om">OM</label>
+        <input type="text" asp-for="om" class="form-control">
+        @Html.ValidationMessageFor(x => x.om)
+    </div>
+    <div class="form-group">
+        <label asp-for="Idt">IDT</label>
+        <input type="text" asp-for="Idt" class="form-control">
+        @Html.ValidationMessageFor(x => x.Idt)
+    </div>
+    <div class="form-group">
+        <label asp-for="visitado">Visitado</label>
+        <input type="text" asp-for="visitado" class="form-control">
+        @Html.ValidationMessageFor(x => x.visitado)
+    </div>
+    <button type="submit" class="btn btn-primary">Adicionar Contato</button>
+    <a asp-controller="Visitante" asp-action="Index" class="btn btn-danger">Cancelar</a>
+</form>

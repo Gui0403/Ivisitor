@@ -1,0 +1,13 @@
+@Model VisitorModel.nome
+@{
+    ViewData["Title"] = "Excluir Contato";
+}
+<div class="text-center">
+    <h1>@ViewData["Title"]</h1>
+</div>
+<div class="alert alert-danger" role="alert">
+    Tem certeza que deseja excluir o contato <strong>@Model.Nome</strong>?
+</div>
+<a asp-controller="Visitante" asp-action="Delete" asp-route-id="@Model.Id" type="submit"
+   class="btn btn-danger">Excluir</a>
+<a asp-controller="Visitante" asp-action="Index" class="btn btn-secondary">Cancelar</a>
