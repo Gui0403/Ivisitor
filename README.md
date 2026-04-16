@@ -35,12 +35,38 @@ A entrada do visitante é registrada automaticamente no momento do cadastro, enq
 ```
 /ProjetoVisitantes
 │
+├── Bin/...
 ├── Controllers/
-├── Models/
-│   └── Visitante.cs
+│   └── HomeController.cs
+│   └── VisitanteController.cs
 ├── Data/
-│   └── AppDbContext.cs
+│   └── DBContext.cs
+├── Migrations/
+│   └── 20260410092047_Visitantes.cs
+|   └── 20260410092047_Visitantes.Designer.cs
+|   └── BancoContextModelSnapshot.Designer
+├── Models/
+│   └── ErrorViewModel.cs
+│   └── Visitor.cs
+├── obj/...
+├── Properties/
+│   └── launchSettings.json
+├── Repos/
+│   └── IVisitanteRepositorio.cs
+│   └── VisitanteRepositorio.cs
 ├── Views/
+│   └── Home/
+        └── Index.cshtml
+│   └── imgs/...
+│   └── Shared/...
+│   └── Visitante/
+        └── Create.cshtml
+        └── Delete.cshtml
+        └── Edit.cshtml
+        └── Index.cshtml
+│   └── _ViewImports.cshtml
+│   └── _ViewStart.cshtml
+├── wwwroot/...
 ├── Program.cs
 └── README.md
 ```
@@ -97,7 +123,7 @@ dotnet ef database update
 ### 3. Executar o projeto
 
 ```bash
-dotnet run --project Program.cs
+dotnet run Program.cs
 ```
 
 ---
